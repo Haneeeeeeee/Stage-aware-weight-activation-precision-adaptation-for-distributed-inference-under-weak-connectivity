@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "seq_len": 1,
+      "hidden_size": 2048,
+      "bf16_payload_bytes": 4096,
+      "int8_payload_bytes": 2052,
+      "quantize_ms_avg": 0.3934181109070778,
+      "dequantize_ms_avg": 0.15496835112571716
+    },
+    {
+      "seq_len": 128,
+      "hidden_size": 2048,
+      "bf16_payload_bytes": 524288,
+      "int8_payload_bytes": 262148,
+      "quantize_ms_avg": 0.43154521845281124,
+      "dequantize_ms_avg": 0.16482454724609852
+    },
+    {
+      "seq_len": 512,
+      "hidden_size": 2048,
+      "bf16_payload_bytes": 2097152,
+      "int8_payload_bytes": 1048580,
+      "quantize_ms_avg": 0.5471639148890972,
+      "dequantize_ms_avg": 0.2016976848244667
+    },
+    {
+      "seq_len": 1024,
+      "hidden_size": 2048,
+      "bf16_payload_bytes": 4194304,
+      "int8_payload_bytes": 2097156,
+      "quantize_ms_avg": 0.720754424110055,
+      "dequantize_ms_avg": 0.2511310111731291
+    }
+  ]
+}

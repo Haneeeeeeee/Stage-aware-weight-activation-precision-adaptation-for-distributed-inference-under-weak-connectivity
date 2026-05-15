@@ -1,0 +1,203 @@
+{
+  "status": "ok",
+  "label": "phase_qwen7b_bf16",
+  "started_at": "2026-05-15 05:24:16",
+  "model": "/mnt/data/models/Qwen2.5-7B-Instruct",
+  "env": {
+    "IXFORMER_SKIP_INIT_COMM_WITH_STORE": "1",
+    "GLOO_SOCKET_IFNAME": "enp18s0",
+    "NCCL_SOCKET_IFNAME": "enp18s0",
+    "NCCL_DEBUG": "INFO",
+    "VLLM_USE_RAY_COMPILED_DAG": "0",
+    "VLLM_USE_RAY_COMPILED_DAG_NCCL_CHANNEL": "0"
+  },
+  "rows": [
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 157,
+      "output_tokens": 32,
+      "prefill_time": 0.07382910884916782,
+      "decode_time": 1.319248354062438,
+      "wall_time": 1.3930774629116058,
+      "decode_tokens_per_second": 24.256236440591753
+    },
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 32,
+      "repeat": 1,
+      "prompt_tokens": 157,
+      "output_tokens": 32,
+      "prefill_time": 0.07350092101842165,
+      "decode_time": 1.3229403840377927,
+      "wall_time": 1.3964413050562143,
+      "decode_tokens_per_second": 24.18854272354411
+    },
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 157,
+      "output_tokens": 128,
+      "prefill_time": 0.07488413201645017,
+      "decode_time": 5.480354572180659,
+      "wall_time": 5.555238704197109,
+      "decode_tokens_per_second": 23.356153021513023
+    },
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 128,
+      "repeat": 1,
+      "prompt_tokens": 157,
+      "output_tokens": 128,
+      "prefill_time": 0.07424860959872603,
+      "decode_time": 5.451412934344262,
+      "wall_time": 5.525661543942988,
+      "decode_tokens_per_second": 23.480151208797913
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 541,
+      "output_tokens": 32,
+      "prefill_time": 0.6627497477456927,
+      "decode_time": 1.330549425445497,
+      "wall_time": 1.9932991731911898,
+      "decode_tokens_per_second": 24.050215187824158
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 32,
+      "repeat": 1,
+      "prompt_tokens": 541,
+      "output_tokens": 32,
+      "prefill_time": 0.6330824210308492,
+      "decode_time": 1.3426099978387356,
+      "wall_time": 1.9756924188695848,
+      "decode_tokens_per_second": 23.834173774597204
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 541,
+      "output_tokens": 128,
+      "prefill_time": 0.6331072119064629,
+      "decode_time": 5.451444142032415,
+      "wall_time": 6.084551353938878,
+      "decode_tokens_per_second": 23.48001679281242
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 128,
+      "repeat": 1,
+      "prompt_tokens": 541,
+      "output_tokens": 128,
+      "prefill_time": 0.6328825242817402,
+      "decode_time": 5.42287356685847,
+      "wall_time": 6.055756091140211,
+      "decode_tokens_per_second": 23.60372197911149
+    },
+    {
+      "requested_prompt_tokens": 1024,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 1053,
+      "output_tokens": 32,
+      "prefill_time": 0.49677971098572016,
+      "decode_time": 2.305277049075812,
+      "wall_time": 2.8020567600615323,
+      "decode_tokens_per_second": 13.881194892747851
+    },
+    {
+      "requested_prompt_tokens": 1024,
+      "requested_output_tokens": 32,
+      "repeat": 1,
+      "prompt_tokens": 1053,
+      "output_tokens": 32,
+      "prefill_time": 0.6784753520041704,
+      "decode_time": 2.31003222707659,
+      "wall_time": 2.9885075790807605,
+      "decode_tokens_per_second": 13.852620593305266
+    },
+    {
+      "requested_prompt_tokens": 1024,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 1053,
+      "output_tokens": 128,
+      "prefill_time": 0.6764853671193123,
+      "decode_time": 7.793715640902519,
+      "wall_time": 8.470201008021832,
+      "decode_tokens_per_second": 16.42348860256563
+    },
+    {
+      "requested_prompt_tokens": 1024,
+      "requested_output_tokens": 128,
+      "repeat": 1,
+      "prompt_tokens": 1053,
+      "output_tokens": 128,
+      "prefill_time": 0.2663276740349829,
+      "decode_time": 5.523384578991681,
+      "wall_time": 5.789712253026664,
+      "decode_tokens_per_second": 23.17419657628964
+    },
+    {
+      "requested_prompt_tokens": 1536,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 1565,
+      "output_tokens": 32,
+      "prefill_time": 0.40142656676471233,
+      "decode_time": 1.3637063871137798,
+      "wall_time": 1.7651329538784921,
+      "decode_tokens_per_second": 23.46546170229978
+    },
+    {
+      "requested_prompt_tokens": 1536,
+      "requested_output_tokens": 32,
+      "repeat": 1,
+      "prompt_tokens": 1565,
+      "output_tokens": 32,
+      "prefill_time": 0.4193848012946546,
+      "decode_time": 1.3618409857153893,
+      "wall_time": 1.7812257870100439,
+      "decode_tokens_per_second": 23.497603858052535
+    },
+    {
+      "requested_prompt_tokens": 1536,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 1565,
+      "output_tokens": 128,
+      "prefill_time": 0.418691610917449,
+      "decode_time": 5.577001802623272,
+      "wall_time": 5.995693413540721,
+      "decode_tokens_per_second": 22.951400148336376
+    },
+    {
+      "requested_prompt_tokens": 1536,
+      "requested_output_tokens": 128,
+      "repeat": 1,
+      "prompt_tokens": 1565,
+      "output_tokens": 128,
+      "prefill_time": 0.4185504033230245,
+      "decode_time": 5.54732724558562,
+      "wall_time": 5.965877648908645,
+      "decode_tokens_per_second": 23.07417506365037
+    }
+  ],
+  "engine_args": {
+    "model": "/mnt/data/models/Qwen2.5-7B-Instruct",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "auto",
+    "quantization": null,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.8,
+    "pipeline_parallel_size": 1,
+    "tensor_parallel_size": 1
+  },
+  "load_seconds": 84.415440519806
+}

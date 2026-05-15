@@ -1,0 +1,36 @@
+INFO 05-15 05:39:10 importing.py:10] Inference with Triton not supported; certain GPU-related functions will not be available.
+WARNING:tensorflow:Deprecation warnings have been disabled. Set TF_ENABLE_DEPRECATION_WARNINGS=1 to re-enable them.
+WARNING 05-15 05:39:54 config.py:213] Please export VLLM_ENFORCE_CUDA_GRAPH=1 to enable cuda graph. For now, cuda graph is not used and --enforce-eager is disabled ,we are trying to use cuda graph as the default mode
+WARNING 05-15 05:39:54 config.py:390] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 05-15 05:39:54 llm_engine.py:237] Initializing an LLM engine (v0.6.3) with config: model='/mnt/data/models/quant/Qwen2.5-3B-g32int4', speculative_config=None, tokenizer='/mnt/data/models/quant/Qwen2.5-3B-g32int4', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=256, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/mnt/data/models/quant/Qwen2.5-3B-g32int4, use_v2_block_manager=True, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=False, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 05-15 05:39:56 model_runner.py:1060] Starting to load model /mnt/data/models/quant/Qwen2.5-3B-g32int4...
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:02<?, ?it/s]
+
+{
+  "status": "failed",
+  "label": "smoke_qwen3b_g32int4",
+  "started_at": "2026-05-15 05:39:02",
+  "model": "/mnt/data/models/quant/Qwen2.5-3B-g32int4",
+  "env": {
+    "IXFORMER_SKIP_INIT_COMM_WITH_STORE": "1",
+    "GLOO_SOCKET_IFNAME": "enp18s0",
+    "NCCL_SOCKET_IFNAME": "enp18s0",
+    "NCCL_DEBUG": "INFO",
+    "VLLM_USE_RAY_COMPILED_DAG": "0",
+    "VLLM_USE_RAY_COMPILED_DAG_NCCL_CHANNEL": "0"
+  },
+  "rows": [],
+  "engine_args": {
+    "model": "/mnt/data/models/quant/Qwen2.5-3B-g32int4",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "auto",
+    "quantization": null,
+    "max_model_len": 256,
+    "gpu_memory_utilization": 0.8,
+    "pipeline_parallel_size": 1,
+    "tensor_parallel_size": 1
+  },
+  "error": "RuntimeError('start (0) + length (11008) exceeds dimension size (5504).')",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/experiment/scripts/run_phase_cases.py\", line 104, in amain\n    engine = AsyncLLMEngine.from_engine_args(engine_args)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/engine/async_llm_engine.py\", line 674, in from_engine_args\n    engine = cls(\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/engine/async_llm_engine.py\", line 569, in __init__\n    self.engine = self._engine_class(*args, **kwargs)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/engine/async_llm_engine.py\", line 265, in __init__\n    super().__init__(*args, **kwargs)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/engine/llm_engine.py\", line 335, in __init__\n    self.model_executor = executor_class(\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/executor/executor_base.py\", line 47, in __init__\n    self._init_executor()\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/executor/gpu_executor.py\", line 40, in _init_executor\n    self.driver_worker.load_model()\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/worker/worker.py\", line 183, in load_model\n    self.model_runner.load_model()\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/worker/model_runner.py\", line 1062, in load_model\n    self.model = get_model(model_config=self.model_config,\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/model_loader/__init__.py\", line 19, in get_model\n    return loader.load_model(model_config=model_config,\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/model_loader/loader.py\", line 402, in load_model\n    model.load_weights(self._get_all_weights(model_config, model))\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/qwen2.py\", line 456, in load_weights\n    loader.load_weights(weights)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/utils.py\", line 192, in load_weights\n    self._load_module(\"\", self.module, weights)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/utils.py\", line 173, in _load_module\n    self._load_module(prefix, child_modules[child_prefix],\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/utils.py\", line 160, in _load_module\n    module_load_weights(weights)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/qwen2.py\", line 356, in load_weights\n    weight_loader(param, loaded_weight)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/layers/linear.py\", line 1044, in weight_loader\n    loaded_weight = loaded_weight.narrow(input_dim, start_idx,\nRuntimeError: start (0) + length (11008) exceeds dimension size (5504).\n"
+}

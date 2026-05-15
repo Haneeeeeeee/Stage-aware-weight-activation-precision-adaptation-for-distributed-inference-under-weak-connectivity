@@ -1,0 +1,27 @@
+{
+  "status": "failed",
+  "label": "smoke_qwen3b_kv_fp8_e5m2",
+  "started_at": "2026-05-15 05:40:43",
+  "model": "/mnt/data/models/Qwen2.5-3B-Instruct",
+  "env": {
+    "IXFORMER_SKIP_INIT_COMM_WITH_STORE": "1",
+    "GLOO_SOCKET_IFNAME": "enp18s0",
+    "NCCL_SOCKET_IFNAME": "enp18s0",
+    "NCCL_DEBUG": "INFO",
+    "VLLM_USE_RAY_COMPILED_DAG": "0",
+    "VLLM_USE_RAY_COMPILED_DAG_NCCL_CHANNEL": "0"
+  },
+  "rows": [],
+  "engine_args": {
+    "model": "/mnt/data/models/Qwen2.5-3B-Instruct",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "fp8_e5m2",
+    "quantization": null,
+    "max_model_len": 256,
+    "gpu_memory_utilization": 0.8,
+    "pipeline_parallel_size": 1,
+    "tensor_parallel_size": 1
+  },
+  "error": "TypeError(\"XFormersImpl.__init__() got an unexpected keyword argument 'use_sqrt_alibi'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/experiment/scripts/run_phase_cases.py\", line 104, in amain\n    engine = AsyncLLMEngine.from_engine_args(engine_args)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/engine/async_llm_engine.py\", line 674, in from_engine_args\n    engine = cls(\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/engine/async_llm_engine.py\", line 569, in __init__\n    self.engine = self._engine_class(*args, **kwargs)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/engine/async_llm_engine.py\", line 265, in __init__\n    super().__init__(*args, **kwargs)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/engine/llm_engine.py\", line 335, in __init__\n    self.model_executor = executor_class(\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/executor/executor_base.py\", line 47, in __init__\n    self._init_executor()\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/executor/gpu_executor.py\", line 40, in _init_executor\n    self.driver_worker.load_model()\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/worker/worker.py\", line 183, in load_model\n    self.model_runner.load_model()\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/worker/model_runner.py\", line 1062, in load_model\n    self.model = get_model(model_config=self.model_config,\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/model_loader/__init__.py\", line 19, in get_model\n    return loader.load_model(model_config=model_config,\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/model_loader/loader.py\", line 398, in load_model\n    model = _initialize_model(model_config, self.load_config,\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/model_loader/loader.py\", line 175, in _initialize_model\n    return build_model(\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/model_loader/loader.py\", line 160, in build_model\n    return model_class(config=hf_config,\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/qwen2.py\", line 407, in __init__\n    self.model = Qwen2Model(config, cache_config, quant_config)\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/qwen2.py\", line 248, in __init__\n    self.start_layer, self.end_layer, self.layers = make_layers(\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/utils.py\", line 407, in make_layers\n    [PPMissingLayer() for _ in range(start_layer)] + [\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/utils.py\", line 408, in <listcomp>\n    maybe_offload_to_cpu(layer_fn(prefix=f\"{prefix}.{idx}\"))\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/qwen2.py\", line 250, in <lambda>\n    lambda prefix: Qwen2DecoderLayer(config=config,\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/qwen2.py\", line 175, in __init__\n    self.self_attn = Qwen2Attention(\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/model_executor/models/qwen2.py\", line 140, in __init__\n    self.attn = Attention(self.num_heads,\n  File \"/usr/local/corex-4.1.3/lib64/python3/dist-packages/vllm/attention/layer.py\", line 87, in __init__\n    self.impl = impl_cls(num_heads, head_size, scale, num_kv_heads,\nTypeError: XFormersImpl.__init__() got an unexpected keyword argument 'use_sqrt_alibi'\n"
+}

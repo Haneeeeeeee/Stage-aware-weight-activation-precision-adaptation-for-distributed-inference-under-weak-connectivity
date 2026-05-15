@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "label": "single_smoke_qwen3b",
+  "started_at": "2026-05-15 05:19:50",
+  "model": "/mnt/data/models/Qwen2.5-3B-Instruct",
+  "env": {
+    "IXFORMER_SKIP_INIT_COMM_WITH_STORE": "1",
+    "GLOO_SOCKET_IFNAME": "enp18s0",
+    "NCCL_SOCKET_IFNAME": "enp18s0",
+    "NCCL_DEBUG": "INFO",
+    "VLLM_USE_RAY_COMPILED_DAG": "0",
+    "VLLM_USE_RAY_COMPILED_DAG_NCCL_CHANNEL": "0"
+  },
+  "rows": [
+    {
+      "requested_prompt_tokens": 32,
+      "requested_output_tokens": 16,
+      "repeat": 0,
+      "prompt_tokens": 61,
+      "output_tokens": 16,
+      "prefill_time": 0.05973540619015694,
+      "decode_time": 0.8896577758714557,
+      "wall_time": 0.9493931820616126,
+      "decode_tokens_per_second": 17.984443494946532
+    },
+    {
+      "requested_prompt_tokens": 64,
+      "requested_output_tokens": 16,
+      "repeat": 0,
+      "prompt_tokens": 93,
+      "output_tokens": 16,
+      "prefill_time": 0.17720429599285126,
+      "decode_time": 0.8536409949883819,
+      "wall_time": 1.0308452909812331,
+      "decode_tokens_per_second": 18.743242292642893
+    }
+  ],
+  "engine_args": {
+    "model": "/mnt/data/models/Qwen2.5-3B-Instruct",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "auto",
+    "quantization": null,
+    "max_model_len": 256,
+    "gpu_memory_utilization": 0.6,
+    "pipeline_parallel_size": 1,
+    "tensor_parallel_size": 1
+  },
+  "load_seconds": 59.844083421863616
+}

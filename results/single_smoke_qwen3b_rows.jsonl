@@ -1,0 +1,2 @@
+{"requested_prompt_tokens": 32, "requested_output_tokens": 16, "repeat": 0, "prompt_tokens": 61, "output_tokens": 16, "prefill_time": 0.05973540619015694, "decode_time": 0.8896577758714557, "wall_time": 0.9493931820616126, "decode_tokens_per_second": 17.984443494946532}
+{"requested_prompt_tokens": 64, "requested_output_tokens": 16, "repeat": 0, "prompt_tokens": 93, "output_tokens": 16, "prefill_time": 0.17720429599285126, "decode_time": 0.8536409949883819, "wall_time": 1.0308452909812331, "decode_tokens_per_second": 18.743242292642893}

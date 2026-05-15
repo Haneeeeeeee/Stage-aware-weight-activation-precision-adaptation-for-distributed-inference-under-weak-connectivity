@@ -1,0 +1,30 @@
+{
+  "hostname": "localhost.localdomain",
+  "torch_version": "2.1.1",
+  "cuda_available": true,
+  "device_count": 1,
+  "device_name": "Iluvatar MR-V100",
+  "device_memory_bytes": 34359738368,
+  "modules": {
+    "transformers": true,
+    "accelerate": true,
+    "vllm": true,
+    "bitsandbytes": true,
+    "auto_gptq": true,
+    "optimum": true
+  },
+  "models_root": "/mnt/data/models",
+  "models": [
+    "/mnt/data/models/._____temp",
+    "/mnt/data/models/Llama-2-13b-chat-ms",
+    "/mnt/data/models/Qwen2-VL-7B-Instruct",
+    "/mnt/data/models/Qwen2.5-14B-Instruct",
+    "/mnt/data/models/Qwen2.5-3B-Instruct",
+    "/mnt/data/models/Qwen2.5-3B-Instruct-GPTQ-Int4",
+    "/mnt/data/models/Qwen2.5-7B-Instruct",
+    "/mnt/data/models/Qwen2.5-VL-32B-Instructs",
+    "/mnt/data/models/Qwen2.5-VL-72B-Instruct-AWQ",
+    "/mnt/data/models/quan",
+    "/mnt/data/models/quant"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "label": "phase_qwen14b_bf16_len1024",
+  "started_at": "2026-05-15 05:31:58",
+  "model": "/mnt/data/models/Qwen2.5-14B-Instruct",
+  "env": {
+    "IXFORMER_SKIP_INIT_COMM_WITH_STORE": "1",
+    "GLOO_SOCKET_IFNAME": "enp18s0",
+    "NCCL_SOCKET_IFNAME": "enp18s0",
+    "NCCL_DEBUG": "INFO",
+    "VLLM_USE_RAY_COMPILED_DAG": "0",
+    "VLLM_USE_RAY_COMPILED_DAG_NCCL_CHANNEL": "0"
+  },
+  "rows": [
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 157,
+      "output_tokens": 32,
+      "prefill_time": 0.1320040742866695,
+      "decode_time": 2.066861238796264,
+      "wall_time": 2.1988653130829334,
+      "decode_tokens_per_second": 15.48241333251609
+    },
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 157,
+      "output_tokens": 128,
+      "prefill_time": 0.13508441392332315,
+      "decode_time": 8.48016976332292,
+      "wall_time": 8.615254177246243,
+      "decode_tokens_per_second": 15.094037451184672
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 541,
+      "output_tokens": 32,
+      "prefill_time": 0.35562861431390047,
+      "decode_time": 2.0800272319465876,
+      "wall_time": 2.435655846260488,
+      "decode_tokens_per_second": 15.384413967529113
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 541,
+      "output_tokens": 128,
+      "prefill_time": 0.2991092577576637,
+      "decode_time": 8.567790824919939,
+      "wall_time": 8.866900082677603,
+      "decode_tokens_per_second": 14.939673787051879
+    }
+  ],
+  "engine_args": {
+    "model": "/mnt/data/models/Qwen2.5-14B-Instruct",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "auto",
+    "quantization": null,
+    "max_model_len": 1024,
+    "gpu_memory_utilization": 0.99,
+    "pipeline_parallel_size": 1,
+    "tensor_parallel_size": 1
+  },
+  "load_seconds": 119.8721984080039
+}

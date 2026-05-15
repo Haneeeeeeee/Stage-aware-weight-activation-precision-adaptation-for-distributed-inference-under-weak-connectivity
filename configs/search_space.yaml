@@ -1,0 +1,10 @@
+models:
+  - /mnt/data/models/Qwen2.5-3B-Instruct
+  - /mnt/data/models/Qwen2.5-7B-Instruct
+  - /mnt/data/models/Qwen2.5-14B-Instruct
+weight_precision: [fp16, int8, int4]
+boundary_activation_precision: [fp16, int8, int4]
+kv_precision: [fp16, int8, int4]
+prompt_lengths: [512, 2048, 8192]
+output_lengths: [128, 512]
+batch_sizes: [1, 4, 8]

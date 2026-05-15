@@ -1,0 +1,91 @@
+[ray_pp] allowed models:
+[ray_pp]   /mnt/data/models/Qwen2-VL-7B-Instruct
+[ray_pp]   /mnt/data/models/Qwen2.5-14B-Instruct
+[ray_pp]   /mnt/data/models/Qwen2.5-3B-Instruct
+[ray_pp]   /mnt/data/models/Qwen2.5-3B-Instruct-GPTQ-Int4
+[ray_pp]   /mnt/data/models/Qwen2.5-7B-Instruct
+[ray_pp]   /mnt/data/models/Qwen2.5-VL-72B-Instruct-AWQ
+[ray_pp] loading model: /mnt/data/models/Qwen2.5-3B-Instruct
+[ray_pp] pp=2 tp=1 max_model_len=2048 gpu_memory_utilization=0.85
+INFO 05-15 04:46:58 importing.py:10] Inference with Triton not supported; certain GPU-related functions will not be available.
+WARNING:tensorflow:Deprecation warnings have been disabled. Set TF_ENABLE_DEPRECATION_WARNINGS=1 to re-enable them.
+WARNING 05-15 04:47:43 config.py:213] Please export VLLM_ENFORCE_CUDA_GRAPH=1 to enable cuda graph. For now, cuda graph is not used and --enforce-eager is disabled ,we are trying to use cuda graph as the default mode
+WARNING 05-15 04:47:43 config.py:367] Async output processing can not be enabled with pipeline parallel
+2026-05-15 04:47:43,293	INFO worker.py:1636 -- Connecting to existing Ray cluster at address: 10.107.1.5:6379...
+2026-05-15 04:47:43,310	INFO worker.py:1821 -- Connected to Ray cluster.
+INFO 05-15 04:47:44 llm_engine.py:237] Initializing an LLM engine (v0.6.3) with config: model='/mnt/data/models/Qwen2.5-3B-Instruct', speculative_config=None, tokenizer='/mnt/data/models/Qwen2.5-3B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=2, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/mnt/data/models/Qwen2.5-3B-Instruct, use_v2_block_manager=True, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=False, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 05-15 04:47:45 ray_gpu_executor.py:134] use_ray_spmd_worker: False
+[36m(pid=3559560)[0m INFO 05-15 04:47:52 importing.py:10] Inference with Triton not supported; certain GPU-related functions will not be available.
+[36m(pid=3559560)[0m WARNING:tensorflow:Deprecation warnings have been disabled. Set TF_ENABLE_DEPRECATION_WARNINGS=1 to re-enable them.
+[36m(pid=105957, ip=10.107.1.6)[0m INFO 05-15 04:48:14 importing.py:10] Inference with Triton not supported; certain GPU-related functions will not be available.
+[36m(pid=105957, ip=10.107.1.6)[0m WARNING:tensorflow:Deprecation warnings have been disabled. Set TF_ENABLE_DEPRECATION_WARNINGS=1 to re-enable them.
+*** SIGTERM received at time=1778820769 on cpu 6 ***
+PC: @     0xffff91aaefc0  (unknown)  clock_nanosleep@@GLIBC_2.17
+    @     0xfffe05e12528        464  absl::lts_20230802::AbslFailureSignalHandler()
+    @     0xffff9212594c  1771168880  (unknown)
+    @     0xffff91ab4464         64  nanosleep
+    @     0xffff6962abd0         16  c10d::TCPStore::waitForWorkers()
+    @     0xffff6962bcbc        176  c10d::TCPStore::TCPStore()
+    @     0xffff6c786104       1040  pybind11::cpp_function::initialize<>()::{lambda()#3}::_FUN()
+    @     0xffff6be8c8d0        240  pybind11::cpp_function::dispatcher()
+    @     0xffff91e2695c        688  cfunction_call
+    @     0xffff91dd9e78         32  _PyObject_MakeTpCall
+    @     0xffff91ddd0e0         80  method_vectorcall
+    @     0xffff91dd9ac0        128  PyVectorcall_Call
+    @     0xffff91e48954         96  slot_tp_init
+    @     0xffff91e429a0         80  type_call
+    @     0xffff6be89dac         64  pybind11_meta_call
+    @     0xffff91dd9e78         64  _PyObject_MakeTpCall
+    @     0xffff91d78f8c         80  call_function
+    @     0xffff91d7c62c        128  _PyEval_EvalFrameDefault
+    @     0xffff91ed9910        608  _PyEval_Vector
+    @     0xffff91d78ef0         48  call_function
+    @     0xffff91d7bb78        128  _PyEval_EvalFrameDefault
+    @     0xffff91df0ddc        608  gen_iternext
+    @     0xffff91ed39fc         80  builtin_next
+    @     0xffff91e271f4         48  cfunction_vectorcall_FASTCALL
+    @     0xffff91d78ef0         64  call_function
+    @     0xffff91d7bb78        128  _PyEval_EvalFrameDefault
+    @     0xffff91ed9910        608  _PyEval_Vector
+    @     0xffff91dd9ac0         48  PyVectorcall_Call
+    @     0xffff91d7c784         96  _PyEval_EvalFrameDefault
+    @     0xffff91ed9910        608  _PyEval_Vector
+    @     0xffff91d78ef0         48  call_function
+    @     0xffff91d7c62c        128  _PyEval_EvalFrameDefault
+    @     0xffff91ed9910        608  _PyEval_Vector
+    @ ... and at least 92 more frames
+[2026-05-15 04:52:49,267 E 3559138 3559138] logging.cc:447: *** SIGTERM received at time=1778820769 on cpu 6 ***
+[2026-05-15 04:52:49,267 E 3559138 3559138] logging.cc:447: PC: @     0xffff91aaefc0  (unknown)  clock_nanosleep@@GLIBC_2.17
+[2026-05-15 04:52:49,274 E 3559138 3559138] logging.cc:447:     @     0xfffe05e12550        464  absl::lts_20230802::AbslFailureSignalHandler()
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff9212594c  1771168880  (unknown)
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff91ab4464         64  nanosleep
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff6962abd0         16  c10d::TCPStore::waitForWorkers()
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff6962bcbc        176  c10d::TCPStore::TCPStore()
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff6c786104       1040  pybind11::cpp_function::initialize<>()::{lambda()#3}::_FUN()
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff6be8c8d0        240  pybind11::cpp_function::dispatcher()
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff91e2695c        688  cfunction_call
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff91dd9e78         32  _PyObject_MakeTpCall
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff91ddd0e0         80  method_vectorcall
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff91dd9ac0        128  PyVectorcall_Call
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff91e48954         96  slot_tp_init
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff91e429a0         80  type_call
+[2026-05-15 04:52:49,279 E 3559138 3559138] logging.cc:447:     @     0xffff6be89dac         64  pybind11_meta_call
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91dd9e78         64  _PyObject_MakeTpCall
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91d78f8c         80  call_function
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91d7c62c        128  _PyEval_EvalFrameDefault
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91ed9910        608  _PyEval_Vector
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91d78ef0         48  call_function
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91d7bb78        128  _PyEval_EvalFrameDefault
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91df0ddc        608  gen_iternext
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91ed39fc         80  builtin_next
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91e271f4         48  cfunction_vectorcall_FASTCALL
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91d78ef0         64  call_function
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91d7bb78        128  _PyEval_EvalFrameDefault
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91ed9910        608  _PyEval_Vector
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91dd9ac0         48  PyVectorcall_Call
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91d7c784         96  _PyEval_EvalFrameDefault
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91ed9910        608  _PyEval_Vector
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91d78ef0         48  call_function
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91d7c62c        128  _PyEval_EvalFrameDefault
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @     0xffff91ed9910        608  _PyEval_Vector
+[2026-05-15 04:52:49,280 E 3559138 3559138] logging.cc:447:     @ ... and at least 92 more frames

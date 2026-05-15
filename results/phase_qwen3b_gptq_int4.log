@@ -1,0 +1,283 @@
+INFO 05-15 05:36:10 importing.py:10] Inference with Triton not supported; certain GPU-related functions will not be available.
+WARNING:tensorflow:Deprecation warnings have been disabled. Set TF_ENABLE_DEPRECATION_WARNINGS=1 to re-enable them.
+WARNING 05-15 05:36:23 config.py:1684] Casting torch.float16 to torch.bfloat16.
+WARNING 05-15 05:36:55 config.py:316] gptq quantization is not fully optimized yet. The speed can be slower than non-quantized models.
+WARNING 05-15 05:36:55 config.py:213] Please export VLLM_ENFORCE_CUDA_GRAPH=1 to enable cuda graph. For now, cuda graph is not used and --enforce-eager is disabled ,we are trying to use cuda graph as the default mode
+WARNING 05-15 05:36:55 config.py:390] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 05-15 05:36:55 llm_engine.py:237] Initializing an LLM engine (v0.6.3) with config: model='/mnt/data/models/Qwen2.5-3B-Instruct-GPTQ-Int4', speculative_config=None, tokenizer='/mnt/data/models/Qwen2.5-3B-Instruct-GPTQ-Int4', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=True, quantization=gptq, enforce_eager=True, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/mnt/data/models/Qwen2.5-3B-Instruct-GPTQ-Int4, use_v2_block_manager=True, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=False, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 05-15 05:36:57 model_runner.py:1060] Starting to load model /mnt/data/models/Qwen2.5-3B-Instruct-GPTQ-Int4...
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:05<00:00,  5.09s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:05<00:00,  5.09s/it]
+
+INFO 05-15 05:37:03 model_runner.py:1071] Loading model weights took 1.9535 GB
+INFO 05-15 05:37:05 gpu_executor.py:122] # GPU blocks: 40091, # CPU blocks: 7281
+INFO 05-15 05:37:05 gpu_executor.py:126] Maximum concurrency for 2048 tokens per request: 313.21x
+INFO 05-15 05:37:15 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-warmup-0.
+INFO 05-15 05:37:17 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-warmup-0.
+INFO 05-15 05:37:17 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-1.
+INFO 05-15 05:37:19 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-1.
+{"requested_prompt_tokens": 128, "requested_output_tokens": 32, "repeat": 0, "prompt_tokens": 157, "output_tokens": 32, "prefill_time": 0.05761150363832712, "decode_time": 1.7447670260444283, "wall_time": 1.8023785296827555, "decode_tokens_per_second": 18.340557519904184}
+INFO 05-15 05:37:19 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-2.
+INFO 05-15 05:37:20 metrics.py:345] Avg prompt throughput: 93.6 tokens/s, Avg generation throughput: 15.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:37:20 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-2.
+{"requested_prompt_tokens": 128, "requested_output_tokens": 32, "repeat": 1, "prompt_tokens": 157, "output_tokens": 32, "prefill_time": 0.05682323081418872, "decode_time": 1.7611058601178229, "wall_time": 1.8179290909320116, "decode_tokens_per_second": 18.17040118068718}
+INFO 05-15 05:37:20 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-3.
+INFO 05-15 05:37:25 metrics.py:345] Avg prompt throughput: 31.3 tokens/s, Avg generation throughput: 17.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:37:28 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-3.
+{"requested_prompt_tokens": 128, "requested_output_tokens": 128, "repeat": 0, "prompt_tokens": 157, "output_tokens": 128, "prefill_time": 0.05666504427790642, "decode_time": 7.343906968832016, "wall_time": 7.400572013109922, "decode_tokens_per_second": 17.42941468937988}
+INFO 05-15 05:37:28 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-4.
+INFO 05-15 05:37:30 metrics.py:345] Avg prompt throughput: 31.3 tokens/s, Avg generation throughput: 16.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:37:35 metrics.py:345] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 16.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:37:35 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-4.
+{"requested_prompt_tokens": 128, "requested_output_tokens": 128, "repeat": 1, "prompt_tokens": 157, "output_tokens": 128, "prefill_time": 0.05905713327229023, "decode_time": 7.499562769662589, "wall_time": 7.558619902934879, "decode_tokens_per_second": 17.067661666595907}
+INFO 05-15 05:37:35 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-5.
+INFO 05-15 05:37:37 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-5.
+{"requested_prompt_tokens": 512, "requested_output_tokens": 32, "repeat": 0, "prompt_tokens": 541, "output_tokens": 32, "prefill_time": 0.12137229600921273, "decode_time": 1.8293284950777888, "wall_time": 1.9507007910870016, "decode_tokens_per_second": 17.492757635440025}
+INFO 05-15 05:37:37 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-6.
+INFO 05-15 05:37:39 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-6.
+{"requested_prompt_tokens": 512, "requested_output_tokens": 32, "repeat": 1, "prompt_tokens": 541, "output_tokens": 32, "prefill_time": 0.08684147568419576, "decode_time": 1.8294412880204618, "wall_time": 1.9162827637046576, "decode_tokens_per_second": 17.49167913151531}
+INFO 05-15 05:37:39 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-7.
+INFO 05-15 05:37:40 metrics.py:345] Avg prompt throughput: 320.9 tokens/s, Avg generation throughput: 16.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.1%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:37:45 metrics.py:345] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 16.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.1%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:37:47 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-7.
+{"requested_prompt_tokens": 512, "requested_output_tokens": 128, "repeat": 0, "prompt_tokens": 541, "output_tokens": 128, "prefill_time": 0.08677080925554037, "decode_time": 7.501934568863362, "wall_time": 7.5887053781189024, "decode_tokens_per_second": 17.062265582968635}
+INFO 05-15 05:37:47 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-8.
+INFO 05-15 05:37:50 metrics.py:345] Avg prompt throughput: 107.4 tokens/s, Avg generation throughput: 16.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.1%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:37:55 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-8.
+{"requested_prompt_tokens": 512, "requested_output_tokens": 128, "repeat": 1, "prompt_tokens": 541, "output_tokens": 128, "prefill_time": 0.08657376701012254, "decode_time": 7.531159186270088, "wall_time": 7.6177329532802105, "decode_tokens_per_second": 16.99605556517174}
+INFO 05-15 05:37:55 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-9.
+INFO 05-15 05:37:55 metrics.py:345] Avg prompt throughput: 205.8 tokens/s, Avg generation throughput: 16.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.2%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:37:57 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-9.
+{"requested_prompt_tokens": 1024, "requested_output_tokens": 32, "repeat": 0, "prompt_tokens": 1053, "output_tokens": 32, "prefill_time": 0.1252188258804381, "decode_time": 1.8149480419233441, "wall_time": 1.9401668678037822, "decode_tokens_per_second": 17.63135872809275}
+INFO 05-15 05:37:57 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-10.
+INFO 05-15 05:37:59 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-10.
+{"requested_prompt_tokens": 1024, "requested_output_tokens": 32, "repeat": 1, "prompt_tokens": 1053, "output_tokens": 32, "prefill_time": 0.12395507330074906, "decode_time": 1.819817803800106, "wall_time": 1.9437728771008551, "decode_tokens_per_second": 17.584177895819163}
+INFO 05-15 05:37:59 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-11.
+INFO 05-15 05:38:00 metrics.py:345] Avg prompt throughput: 421.1 tokens/s, Avg generation throughput: 16.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.2%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:38:05 metrics.py:345] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 17.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.2%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:38:06 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-11.
+{"requested_prompt_tokens": 1024, "requested_output_tokens": 128, "repeat": 0, "prompt_tokens": 1053, "output_tokens": 128, "prefill_time": 0.12825495935976505, "decode_time": 7.47287527192384, "wall_time": 7.601130231283605, "decode_tokens_per_second": 17.12861453487732}
+INFO 05-15 05:38:06 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-12.
+INFO 05-15 05:38:10 metrics.py:345] Avg prompt throughput: 210.4 tokens/s, Avg generation throughput: 16.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.2%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:38:14 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-12.
+{"requested_prompt_tokens": 1024, "requested_output_tokens": 128, "repeat": 1, "prompt_tokens": 1053, "output_tokens": 128, "prefill_time": 0.12849798100069165, "decode_time": 7.453634719830006, "wall_time": 7.582132700830698, "decode_tokens_per_second": 17.172829741637685}
+INFO 05-15 05:38:14 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-13.
+INFO 05-15 05:38:15 metrics.py:345] Avg prompt throughput: 312.1 tokens/s, Avg generation throughput: 16.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.2%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:38:16 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-13.
+{"requested_prompt_tokens": 1536, "requested_output_tokens": 32, "repeat": 0, "prompt_tokens": 1565, "output_tokens": 32, "prefill_time": 0.16267109103500843, "decode_time": 1.8080557808279991, "wall_time": 1.9707268718630075, "decode_tokens_per_second": 17.698569003963804}
+INFO 05-15 05:38:16 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-14.
+INFO 05-15 05:38:18 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-14.
+{"requested_prompt_tokens": 1536, "requested_output_tokens": 32, "repeat": 1, "prompt_tokens": 1565, "output_tokens": 32, "prefill_time": 0.17131196800619364, "decode_time": 1.8011047411710024, "wall_time": 1.972416709177196, "decode_tokens_per_second": 17.766873446346573}
+INFO 05-15 05:38:18 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-15.
+INFO 05-15 05:38:20 metrics.py:345] Avg prompt throughput: 622.9 tokens/s, Avg generation throughput: 16.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.2%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:38:25 metrics.py:345] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 16.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:38:26 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-15.
+{"requested_prompt_tokens": 1536, "requested_output_tokens": 128, "repeat": 0, "prompt_tokens": 1565, "output_tokens": 128, "prefill_time": 0.1787362787872553, "decode_time": 7.620098446961492, "wall_time": 7.798834725748748, "decode_tokens_per_second": 16.797683243979595}
+INFO 05-15 05:38:26 async_llm_engine.py:209] Added request phase_qwen3b_gptq_int4-16.
+INFO 05-15 05:38:30 metrics.py:345] Avg prompt throughput: 309.5 tokens/s, Avg generation throughput: 16.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 05-15 05:38:33 async_llm_engine.py:177] Finished request phase_qwen3b_gptq_int4-16.
+{"requested_prompt_tokens": 1536, "requested_output_tokens": 128, "repeat": 1, "prompt_tokens": 1565, "output_tokens": 128, "prefill_time": 0.1788718211464584, "decode_time": 7.456675186753273, "wall_time": 7.635547007899731, "decode_tokens_per_second": 17.165827502771076}
+{
+  "status": "ok",
+  "label": "phase_qwen3b_gptq_int4",
+  "started_at": "2026-05-15 05:36:00",
+  "model": "/mnt/data/models/Qwen2.5-3B-Instruct-GPTQ-Int4",
+  "env": {
+    "IXFORMER_SKIP_INIT_COMM_WITH_STORE": "1",
+    "GLOO_SOCKET_IFNAME": "enp18s0",
+    "NCCL_SOCKET_IFNAME": "enp18s0",
+    "NCCL_DEBUG": "INFO",
+    "VLLM_USE_RAY_COMPILED_DAG": "0",
+    "VLLM_USE_RAY_COMPILED_DAG_NCCL_CHANNEL": "0"
+  },
+  "rows": [
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 157,
+      "output_tokens": 32,
+      "prefill_time": 0.05761150363832712,
+      "decode_time": 1.7447670260444283,
+      "wall_time": 1.8023785296827555,
+      "decode_tokens_per_second": 18.340557519904184
+    },
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 32,
+      "repeat": 1,
+      "prompt_tokens": 157,
+      "output_tokens": 32,
+      "prefill_time": 0.05682323081418872,
+      "decode_time": 1.7611058601178229,
+      "wall_time": 1.8179290909320116,
+      "decode_tokens_per_second": 18.17040118068718
+    },
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 157,
+      "output_tokens": 128,
+      "prefill_time": 0.05666504427790642,
+      "decode_time": 7.343906968832016,
+      "wall_time": 7.400572013109922,
+      "decode_tokens_per_second": 17.42941468937988
+    },
+    {
+      "requested_prompt_tokens": 128,
+      "requested_output_tokens": 128,
+      "repeat": 1,
+      "prompt_tokens": 157,
+      "output_tokens": 128,
+      "prefill_time": 0.05905713327229023,
+      "decode_time": 7.499562769662589,
+      "wall_time": 7.558619902934879,
+      "decode_tokens_per_second": 17.067661666595907
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 541,
+      "output_tokens": 32,
+      "prefill_time": 0.12137229600921273,
+      "decode_time": 1.8293284950777888,
+      "wall_time": 1.9507007910870016,
+      "decode_tokens_per_second": 17.492757635440025
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 32,
+      "repeat": 1,
+      "prompt_tokens": 541,
+      "output_tokens": 32,
+      "prefill_time": 0.08684147568419576,
+      "decode_time": 1.8294412880204618,
+      "wall_time": 1.9162827637046576,
+      "decode_tokens_per_second": 17.49167913151531
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 541,
+      "output_tokens": 128,
+      "prefill_time": 0.08677080925554037,
+      "decode_time": 7.501934568863362,
+      "wall_time": 7.5887053781189024,
+      "decode_tokens_per_second": 17.062265582968635
+    },
+    {
+      "requested_prompt_tokens": 512,
+      "requested_output_tokens": 128,
+      "repeat": 1,
+      "prompt_tokens": 541,
+      "output_tokens": 128,
+      "prefill_time": 0.08657376701012254,
+      "decode_time": 7.531159186270088,
+      "wall_time": 7.6177329532802105,
+      "decode_tokens_per_second": 16.99605556517174
+    },
+    {
+      "requested_prompt_tokens": 1024,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 1053,
+      "output_tokens": 32,
+      "prefill_time": 0.1252188258804381,
+      "decode_time": 1.8149480419233441,
+      "wall_time": 1.9401668678037822,
+      "decode_tokens_per_second": 17.63135872809275
+    },
+    {
+      "requested_prompt_tokens": 1024,
+      "requested_output_tokens": 32,
+      "repeat": 1,
+      "prompt_tokens": 1053,
+      "output_tokens": 32,
+      "prefill_time": 0.12395507330074906,
+      "decode_time": 1.819817803800106,
+      "wall_time": 1.9437728771008551,
+      "decode_tokens_per_second": 17.584177895819163
+    },
+    {
+      "requested_prompt_tokens": 1024,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 1053,
+      "output_tokens": 128,
+      "prefill_time": 0.12825495935976505,
+      "decode_time": 7.47287527192384,
+      "wall_time": 7.601130231283605,
+      "decode_tokens_per_second": 17.12861453487732
+    },
+    {
+      "requested_prompt_tokens": 1024,
+      "requested_output_tokens": 128,
+      "repeat": 1,
+      "prompt_tokens": 1053,
+      "output_tokens": 128,
+      "prefill_time": 0.12849798100069165,
+      "decode_time": 7.453634719830006,
+      "wall_time": 7.582132700830698,
+      "decode_tokens_per_second": 17.172829741637685
+    },
+    {
+      "requested_prompt_tokens": 1536,
+      "requested_output_tokens": 32,
+      "repeat": 0,
+      "prompt_tokens": 1565,
+      "output_tokens": 32,
+      "prefill_time": 0.16267109103500843,
+      "decode_time": 1.8080557808279991,
+      "wall_time": 1.9707268718630075,
+      "decode_tokens_per_second": 17.698569003963804
+    },
+    {
+      "requested_prompt_tokens": 1536,
+      "requested_output_tokens": 32,
+      "repeat": 1,
+      "prompt_tokens": 1565,
+      "output_tokens": 32,
+      "prefill_time": 0.17131196800619364,
+      "decode_time": 1.8011047411710024,
+      "wall_time": 1.972416709177196,
+      "decode_tokens_per_second": 17.766873446346573
+    },
+    {
+      "requested_prompt_tokens": 1536,
+      "requested_output_tokens": 128,
+      "repeat": 0,
+      "prompt_tokens": 1565,
+      "output_tokens": 128,
+      "prefill_time": 0.1787362787872553,
+      "decode_time": 7.620098446961492,
+      "wall_time": 7.798834725748748,
+      "decode_tokens_per_second": 16.797683243979595
+    },
+    {
+      "requested_prompt_tokens": 1536,
+      "requested_output_tokens": 128,
+      "repeat": 1,
+      "prompt_tokens": 1565,
+      "output_tokens": 128,
+      "prefill_time": 0.1788718211464584,
+      "decode_time": 7.456675186753273,
+      "wall_time": 7.635547007899731,
+      "decode_tokens_per_second": 17.165827502771076
+    }
+  ],
+  "engine_args": {
+    "model": "/mnt/data/models/Qwen2.5-3B-Instruct-GPTQ-Int4",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "auto",
+    "quantization": "gptq",
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.8,
+    "pipeline_parallel_size": 1,
+    "tensor_parallel_size": 1
+  },
+  "load_seconds": 51.92275687586516
+}

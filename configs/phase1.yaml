@@ -1,0 +1,12 @@
+models:
+  - Qwen2.5-3B-Instruct
+  - Qwen2.5-7B-Instruct
+  - Qwen2.5-14B-Instruct
+workloads:
+  prompt_lengths: [128, 512, 1024, 2048]
+  output_lengths: [32, 128, 512]
+precision_axes:
+  weights: [fp16, int8, int4]
+  boundary_activation: [fp16, int8, int4]
+  kv_cache: [fp16, int8, int4]
+phase_1_goal: baseline regularities before runtime policy
